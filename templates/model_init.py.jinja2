@@ -14,3 +14,12 @@ from {{package}}.models.{{default_schema}} import (
     {{model.python_type.declaration}},
     {%- endfor %}
 )
+
+__all__ = [
+    {%- for filename in model_files %}
+    "{{filename}}",
+    {%- endfor %}
+    {%- for model in models %}
+    "{{model.python_type.declaration}}",
+    {%- endfor %}
+]
