@@ -3,6 +3,7 @@
 {% endfor %}
 
 {%- for model in models -%}
+{%- if model.fields %}
 {{"\n"}}
 {%- if not model.protocol_import %}
 @dataclasses.dataclass
@@ -14,5 +15,6 @@ class {{model.python_type.declaration}}
     {%- for field in model.fields %}
     {{field}}: {{model.fields[field].annotation}}
     {%- endfor %}
+{%- endif %}
 {%- endfor -%}
 {{"\n"}}
